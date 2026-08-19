@@ -1,0 +1,42 @@
+name: f1hub
+description: "A new Flutter project."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.12.2
+
+dependencies:
+  flag: ^7.0.2
+  flutter:
+    sdk: flutter
+  flutter_riverpod: ^3.3.2
+  http: ^1.6.0
+  intl: ^0.20.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/icon/
+  fonts:
+    - family: Formula1Display
+      fonts:
+        - asset: assets/fonts/Formula1-Display-Regular.otf
+          weight: 400
+        - asset: assets/fonts/Formula1-Display-Bold.otf
+          weight: 700
+    - family: Formula1DisplayWide
+      fonts:
+        - asset: assets/fonts/Formula1-Display-Wide.otf
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  remove_alpha_ios: true
+  image_path: "assets/icon/f1hub_icon.png"
