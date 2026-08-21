@@ -1,4 +1,4 @@
-package com.example.f1hub
+package com.marquinhosMorales.f1hub
 
 import io.flutter.embedding.android.FlutterActivity
 
