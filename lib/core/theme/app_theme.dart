@@ -6,14 +6,19 @@ const String formula1DisplayWideFont = 'Formula1DisplayWide';
 
 class AppTheme {
   static ThemeData get light => _buildTheme(Brightness.light);
-
   static ThemeData get dark => _buildTheme(Brightness.dark);
 
-  static ThemeData _buildTheme(Brightness brightness) {
+  /// iOS variants: SF Pro for body/label, Formula1Display for titles and numbers.
+  static ThemeData get lightIOS => _buildTheme(Brightness.light, useSystemBodyFont: true);
+  static ThemeData get darkIOS => _buildTheme(Brightness.dark, useSystemBodyFont: true);
+
+  static ThemeData _buildTheme(Brightness brightness, {bool useSystemBodyFont = false}) {
     final colorScheme = ColorScheme.fromSeed(
       seedColor: f1Red,
       brightness: brightness,
     );
+    // null fontFamily inherits system default (SF Pro on iOS)
+    final bodyFontFamily = useSystemBodyFont ? null : formula1DisplayFont;
     final textTheme = TextTheme(
       displayLarge: const TextStyle(
         fontFamily: formula1DisplayFont,
@@ -53,33 +58,33 @@ class AppTheme {
         fontWeight: FontWeight.bold,
         fontSize: 12,
       ),
-      bodyLarge: const TextStyle(
-        fontFamily: formula1DisplayFont,
+      bodyLarge: TextStyle(
+        fontFamily: bodyFontFamily,
         fontWeight: FontWeight.bold,
         fontSize: 14,
       ),
-      bodyMedium: const TextStyle(
-        fontFamily: formula1DisplayFont,
+      bodyMedium: TextStyle(
+        fontFamily: bodyFontFamily,
         fontWeight: FontWeight.bold,
         fontSize: 13,
       ),
-      bodySmall: const TextStyle(
-        fontFamily: formula1DisplayFont,
+      bodySmall: TextStyle(
+        fontFamily: bodyFontFamily,
         fontWeight: FontWeight.bold,
         fontSize: 11,
       ),
-      labelLarge: const TextStyle(
-        fontFamily: formula1DisplayFont,
+      labelLarge: TextStyle(
+        fontFamily: bodyFontFamily,
         fontWeight: FontWeight.normal,
         fontSize: 13,
       ),
-      labelMedium: const TextStyle(
-        fontFamily: formula1DisplayFont,
+      labelMedium: TextStyle(
+        fontFamily: bodyFontFamily,
         fontWeight: FontWeight.normal,
         fontSize: 11,
       ),
-      labelSmall: const TextStyle(
-        fontFamily: formula1DisplayFont,
+      labelSmall: TextStyle(
+        fontFamily: bodyFontFamily,
         fontWeight: FontWeight.normal,
         fontSize: 11,
       ),
@@ -87,7 +92,7 @@ class AppTheme {
     return ThemeData(
       useMaterial3: true,
       colorScheme: colorScheme,
-      fontFamily: formula1DisplayFont,
+      fontFamily: useSystemBodyFont ? null : formula1DisplayFont,
       textTheme: textTheme,
       appBarTheme: AppBarTheme(
         backgroundColor: f1Red,

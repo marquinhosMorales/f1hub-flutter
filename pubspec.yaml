@@ -8,6 +8,7 @@ environment:
 
 dependencies:
   flag: ^7.0.2
+  flutter_cupertino_symbols: ^1.0.3
   flutter:
     sdk: flutter
   flutter_riverpod: ^3.3.2

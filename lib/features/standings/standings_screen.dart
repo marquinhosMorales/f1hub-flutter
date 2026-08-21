@@ -54,7 +54,8 @@ class _DriversStandingsTabState extends ConsumerState<_DriversStandingsTab>
     super.build(context);
     final standingsAsync = ref.watch(driversStandingsViewModelProvider);
     return RefreshIndicator(
-      onRefresh: () => ref.read(driversStandingsViewModelProvider.notifier).refresh(),
+      onRefresh: () =>
+          ref.read(driversStandingsViewModelProvider.notifier).refresh(),
       child: standingsAsync.when(
         data: (entries) {
           if (entries.isEmpty) {
@@ -63,17 +64,14 @@ class _DriversStandingsTabState extends ConsumerState<_DriversStandingsTab>
           return ListView.separated(
             physics: const AlwaysScrollableScrollPhysics(),
             itemCount: entries.length,
-            separatorBuilder: (context, index) => const Divider(height: 1),
-            itemBuilder: (context, index) => RepaintBoundary(
-              child: StandingsListItem(
-                entry: entries[index],
-                isDriverStandings: true,
-              ),
+            separatorBuilder: (_, __) => const Divider(height: 1),
+            itemBuilder: (_, index) => RepaintBoundary(
+              child: StandingsListItem(entry: entries[index], isDriverStandings: true),
             ),
           );
         },
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (error, stackTrace) => AsyncStateMessage(
+        error: (error, _) => AsyncStateMessage(
           message: 'Failed to load standings.\n$error',
           isError: true,
         ),
@@ -99,7 +97,8 @@ class _TeamsStandingsTabState extends ConsumerState<_TeamsStandingsTab>
     super.build(context);
     final standingsAsync = ref.watch(teamsStandingsViewModelProvider);
     return RefreshIndicator(
-      onRefresh: () => ref.read(teamsStandingsViewModelProvider.notifier).refresh(),
+      onRefresh: () =>
+          ref.read(teamsStandingsViewModelProvider.notifier).refresh(),
       child: standingsAsync.when(
         data: (entries) {
           if (entries.isEmpty) {
@@ -108,17 +107,14 @@ class _TeamsStandingsTabState extends ConsumerState<_TeamsStandingsTab>
           return ListView.separated(
             physics: const AlwaysScrollableScrollPhysics(),
             itemCount: entries.length,
-            separatorBuilder: (context, index) => const Divider(height: 1),
-            itemBuilder: (context, index) => RepaintBoundary(
-              child: StandingsListItem(
-                entry: entries[index],
-                isDriverStandings: false,
-              ),
+            separatorBuilder: (_, __) => const Divider(height: 1),
+            itemBuilder: (_, index) => RepaintBoundary(
+              child: StandingsListItem(entry: entries[index], isDriverStandings: false),
             ),
           );
         },
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (error, stackTrace) => AsyncStateMessage(
+        error: (error, _) => AsyncStateMessage(
           message: 'Failed to load standings.\n$error',
           isError: true,
         ),

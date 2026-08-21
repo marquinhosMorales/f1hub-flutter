@@ -29,22 +29,14 @@ class RacesScreen extends ConsumerWidget {
           ),
         ),
         body: racesByStatusAsync.when(
-          data: (racesByStatus) {
-            return TabBarView(
-              children: [
-                _RaceList(
-                  races: racesByStatus.upcoming,
-                  emptyMessage: 'No upcoming races.',
-                ),
-                _RaceList(
-                  races: racesByStatus.past,
-                  emptyMessage: 'No past races.',
-                ),
-              ],
-            );
-          },
+          data: (racesByStatus) => TabBarView(
+            children: [
+              _RaceList(races: racesByStatus.upcoming, emptyMessage: 'No upcoming races.'),
+              _RaceList(races: racesByStatus.past, emptyMessage: 'No past races.'),
+            ],
+          ),
           loading: () => const Center(child: CircularProgressIndicator()),
-          error: (error, stackTrace) => AsyncStateMessage(
+          error: (error, _) => AsyncStateMessage(
             message: 'Failed to load races.\n$error',
             isError: true,
           ),
@@ -73,16 +65,15 @@ class _RaceListState extends ConsumerState<_RaceList>
   Widget build(BuildContext context) {
     super.build(context);
     final races = widget.races;
-    final emptyMessage = widget.emptyMessage;
     return RefreshIndicator(
       onRefresh: () => ref.read(racesViewModelProvider.notifier).refresh(),
       child: races.isEmpty
-          ? AsyncStateMessage(message: emptyMessage)
+          ? AsyncStateMessage(message: widget.emptyMessage)
           : ListView.separated(
               physics: const AlwaysScrollableScrollPhysics(),
               itemCount: races.length,
-              separatorBuilder: (context, index) => const Divider(height: 1),
-              itemBuilder: (context, index) => RepaintBoundary(
+              separatorBuilder: (_, __) => const Divider(height: 1),
+              itemBuilder: (_, index) => RepaintBoundary(
                 child: RaceListItem(race: races[index]),
               ),
             ),

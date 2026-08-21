@@ -24,14 +24,14 @@ class DriversScreen extends ConsumerWidget {
             return ListView.separated(
               physics: const AlwaysScrollableScrollPhysics(),
               itemCount: drivers.length,
-              separatorBuilder: (context, index) => const Divider(height: 1),
-              itemBuilder: (context, index) => RepaintBoundary(
+              separatorBuilder: (_, __) => const Divider(height: 1),
+              itemBuilder: (_, index) => RepaintBoundary(
                 child: DriverListItem(driver: drivers[index]),
               ),
             );
           },
           loading: () => const Center(child: CircularProgressIndicator()),
-          error: (error, stackTrace) => AsyncStateMessage(
+          error: (error, _) => AsyncStateMessage(
             message: 'Failed to load drivers.\n$error',
             isError: true,
           ),
