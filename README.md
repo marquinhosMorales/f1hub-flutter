@@ -1,142 +1,141 @@
 # F1 Hub
 
-Aplicación móvil multiplataforma desarrollada con Flutter para consultar
-información actual de Fórmula 1. La aplicación presenta pilotos, carreras y
-clasificaciones de pilotos y constructores mediante una navegación inferior.
+A cross-platform mobile application built with Flutter for browsing current
+Formula 1 information. The app displays drivers, races, and driver and
+constructor standings through a bottom navigation bar.
 
-Los datos se obtienen en tiempo real desde [F1 API](https://f1api.dev/). La
-aplicación no incluye una base de datos local: necesita conexión a Internet
-para cargar o actualizar la información.
+Data is fetched in real time from [F1 API](https://f1api.dev/). The app does
+not include a local database: an internet connection is required to load or
+refresh information.
 
-## Funcionalidades
+## Features
 
-- Listado de pilotos de la temporada actual.
-- Calendario de carreras dividido entre próximas y pasadas.
-- Clasificación actual de pilotos y constructores.
-- Actualización manual de cada vista mediante `pull to refresh`.
-- Estados visuales para carga, listas vacías y errores de red.
-- Tema claro y oscuro basado en Material 3.
-- Banderas de países y tipografías de la marca incluidas como recursos.
+- List of drivers for the current season.
+- Race calendar split between upcoming and past races.
+- Current driver and constructor standings.
+- Manual refresh of each view via pull to refresh.
+- Visual states for loading, empty lists, and network errors.
+- Light and dark theme based on Material 3.
+- Country flags and brand typefaces included as assets.
 
-## Requisitos
+## Requirements
 
-- Flutter instalado y disponible en el `PATH`.
-- Dart SDK compatible con `^3.12.2`.
-- Android Studio y un emulador o dispositivo Android para ejecutar en Android.
-- Xcode y macOS para ejecutar en iOS.
-- Conexión a Internet para consultar la API.
+- Flutter installed and available on the `PATH`.
+- Dart SDK compatible with `^3.12.2`.
+- Android Studio and an emulator or Android device to run on Android.
+- Xcode and macOS to run on iOS.
+- Internet connection to query the API.
 
-Comprueba la instalación local con:
+Verify your local setup with:
 
 ```bash
 flutter doctor
 ```
 
-## Instalación y ejecución
+## Installation and running
 
-Desde la raíz del proyecto:
+From the project root:
 
 ```bash
 flutter pub get
 flutter run
 ```
 
-Para seleccionar un dispositivo concreto:
+To select a specific device:
 
 ```bash
 flutter devices
 flutter run -d <device-id>
 ```
 
-La configuración Android establece `minSdk` en 26. Para generar un APK de
-prueba:
+The Android configuration sets `minSdk` to 26. To build a test APK:
 
 ```bash
 flutter build apk
 ```
 
-## Comandos útiles
+## Useful commands
 
 ```bash
-# Analizar errores y convenciones de Dart
+# Analyze Dart errors and conventions
 flutter analyze
 
-# Ejecutar las pruebas disponibles
+# Run available tests
 flutter test
 
-# Formatear el código Dart
+# Format Dart code
 dart format lib
 ```
 
-Actualmente no hay pruebas automatizadas dentro del directorio `test/`.
+There are currently no automated tests in the `test/` directory.
 
-## Arquitectura
+## Architecture
 
-El código fuente está organizado por responsabilidad y funcionalidad:
+The source code is organized by responsibility and feature:
 
 ```text
 lib/
-├── main.dart                         # Entrada y navegación principal
+├── main.dart                         # Entry point and main navigation
 ├── core/
-│   ├── theme/                        # Temas claro y oscuro
-│   ├── ui/                           # Componentes compartidos de estado
-│   └── utils/                        # Utilidades, como banderas de países
+│   ├── theme/                        # Light and dark themes
+│   ├── ui/                           # Shared state components
+│   └── utils/                        # Utilities, such as country flags
 ├── data/
-│   ├── models/                       # Modelos y respuestas JSON
-│   ├── repositories/                 # Abstracción de acceso a datos
-│   ├── services/                     # Cliente HTTP de F1 API
-│   └── providers.dart                # Proveedores globales de Riverpod
+│   ├── models/                       # Models and JSON responses
+│   ├── repositories/                 # Data access abstraction
+│   ├── services/                     # F1 API HTTP client
+│   └── providers.dart                # Global Riverpod providers
 └── features/
-	├── drivers/                      # Pilotos
-	├── races/                        # Carreras
-	└── standings/                    # Clasificaciones
+	├── drivers/                      # Drivers
+	├── races/                        # Races
+	└── standings/                    # Standings
 ```
 
-Cada funcionalidad contiene su pantalla, view model y widgets específicos.
-El flujo de datos es:
+Each feature contains its own screen, view model, and specific widgets.
+The data flow is:
 
 ```text
-Pantalla -> ViewModel/Riverpod -> F1Repository -> F1ApiService -> F1 API
+Screen -> ViewModel/Riverpod -> F1Repository -> F1ApiService -> F1 API
 ```
 
-El repositorio desacopla las pantallas del cliente HTTP y permite sustituir la
-fuente de datos en pruebas o en futuras implementaciones.
+The repository decouples screens from the HTTP client and allows swapping the
+data source in tests or future implementations.
 
-## API utilizada
+## API
 
-El cliente HTTP usa `https://f1api.dev/api` y consulta estos recursos:
+The HTTP client uses `https://f1api.dev/api` and queries these resources:
 
-| Información | Endpoint |
+| Information | Endpoint |
 | --- | --- |
-| Pilotos actuales | `/current/drivers` |
-| Carreras actuales | `/current` |
-| Clasificación de pilotos | `/current/drivers-championship` |
-| Clasificación de constructores | `/current/constructors-championship` |
+| Current drivers | `/current/drivers` |
+| Current races | `/current` |
+| Driver standings | `/current/drivers-championship` |
+| Constructor standings | `/current/constructors-championship` |
 
-Los errores de conexión, respuestas HTTP distintas de 200 y respuestas JSON
-inválidas se convierten en `F1ApiException` y se muestran en la interfaz.
+Connection errors, non-200 HTTP responses, and invalid JSON responses are
+converted into `F1ApiException` and displayed in the UI.
 
-## Dependencias principales
+## Main dependencies
 
-- `flutter_riverpod`: gestión del estado y view models.
-- `http`: peticiones a la API.
-- `intl`: formato de fechas.
-- `flag`: representación de banderas.
-- `flutter_launcher_icons`: generación de iconos Android e iOS.
+- `flutter_riverpod`: state management and view models.
+- `http`: API requests.
+- `intl`: date formatting.
+- `flag`: country flag rendering.
+- `flutter_launcher_icons`: Android and iOS icon generation.
 
-## Recursos y configuración
+## Assets and configuration
 
-Los recursos de la aplicación se encuentran en `assets/`:
+Application assets are located in `assets/`:
 
-- `assets/icon/`: icono de la aplicación.
-- `assets/fonts/`: tipografías `Formula1Display` y `Formula1DisplayWide`.
+- `assets/icon/`: app icon.
+- `assets/fonts/`: `Formula1Display` and `Formula1DisplayWide` typefaces.
 
-La configuración de recursos, fuentes e iconos está declarada en
-`pubspec.yaml`. Las reglas de análisis utilizan la configuración recomendada
-por `flutter_lints` mediante `analysis_options.yaml`.
+Asset, font, and icon configuration is declared in `pubspec.yaml`. Analysis
+rules use the configuration recommended by `flutter_lints` via
+`analysis_options.yaml`.
 
-## Limitaciones conocidas
+## Known limitations
 
-- La aplicación depende de la disponibilidad y del formato de F1 API.
-- No existe almacenamiento persistente ni modo offline.
-- El proyecto todavía no contiene pruebas automatizadas.
+- The app depends on the availability and format of F1 API.
+- There is no persistent storage or offline mode.
+- The project does not yet contain automated tests.
