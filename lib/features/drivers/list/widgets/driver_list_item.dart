@@ -1,23 +1,26 @@
 import 'package:flutter/material.dart';
 
-import '../../../core/theme/app_theme.dart';
-import '../../../core/utils/country_flags.dart';
-import '../../../data/models/driver.dart';
-import '../../../data/models/team.dart';
+import '../../../../core/theme/app_theme.dart';
+import '../../../../core/utils/country_flags.dart';
+import '../../../../data/models/drivers/driver.dart';
+import '../../../../data/models/teams/team.dart';
 
 class DriverListItem extends StatelessWidget {
   final Driver driver;
+  final VoidCallback? onTap;
 
-  const DriverListItem({super.key, required this.driver});
+  const DriverListItem({super.key, required this.driver, this.onTap});
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final textTheme = theme.textTheme;
     final teamId = driver.teamId ?? TeamId.unknown;
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-      child: Row(
+    return InkWell(
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+        child: Row(
         children: [
           SizedBox(
             width: 44,
@@ -73,6 +76,7 @@ class DriverListItem extends StatelessWidget {
             ),
           ),
         ],
+        ),
       ),
     );
   }

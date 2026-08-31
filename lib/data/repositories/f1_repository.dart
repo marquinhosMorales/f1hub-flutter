@@ -1,6 +1,7 @@
-import '../models/driver.dart';
-import '../models/race.dart';
-import '../models/standings_entry.dart';
+import '../models/drivers/driver.dart';
+import '../models/races/race.dart';
+import '../models/standings/standings_entry.dart';
+import '../models/teams/team.dart';
 import '../services/f1_api_service.dart';
 
 /// Source of truth for F1 data, isolating view models from the API service.
@@ -9,6 +10,8 @@ abstract class F1Repository {
   Future<List<Race>> getCurrentRaces();
   Future<List<StandingsEntry>> getCurrentDriversStandings();
   Future<List<StandingsEntry>> getCurrentTeamsStandings();
+  Future<Driver?> getDriverDetail(String driverId);
+  Future<Team?> getTeamDetail(String teamId);
 }
 
 class F1RepositoryImpl implements F1Repository {
@@ -29,4 +32,10 @@ class F1RepositoryImpl implements F1Repository {
   @override
   Future<List<StandingsEntry>> getCurrentTeamsStandings() =>
       _apiService.fetchCurrentTeamsStandings();
+
+  @override
+  Future<Driver?> getDriverDetail(String driverId) => _apiService.fetchDriverDetail(driverId);
+
+  @override
+  Future<Team?> getTeamDetail(String teamId) => _apiService.fetchTeamDetail(teamId);
 }

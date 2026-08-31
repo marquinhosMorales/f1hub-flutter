@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../data/models/race.dart';
+import '../../data/models/races/race.dart';
 import '../../data/providers.dart';
 
 class RacesByStatus {

@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../data/models/standings_entry.dart';
+import '../../data/models/standings/standings_entry.dart';
 import '../../data/providers.dart';
 
 /// Exposes the current drivers' championship standings to [StandingsScreen].

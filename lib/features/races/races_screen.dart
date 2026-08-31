@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/ui/async_state_message.dart';
-import '../../data/models/race.dart';
+import '../../data/models/races/race.dart';
 import 'races_view_model.dart';
 import 'widgets/race_list_item.dart';
 
@@ -72,7 +72,7 @@ class _RaceListState extends ConsumerState<_RaceList>
           : ListView.separated(
               physics: const AlwaysScrollableScrollPhysics(),
               itemCount: races.length,
-              separatorBuilder: (_, __) => const Divider(height: 1),
+              separatorBuilder: (_, _) => const Divider(height: 1),
               itemBuilder: (_, index) => RepaintBoundary(
                 child: RaceListItem(race: races[index]),
               ),

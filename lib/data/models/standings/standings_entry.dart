@@ -1,5 +1,5 @@
-import 'driver.dart';
-import 'team.dart';
+import '../drivers/driver.dart';
+import '../teams/team.dart';
 
 class StandingsEntry {
   final int classificationId;

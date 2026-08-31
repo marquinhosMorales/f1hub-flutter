@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/ui/async_state_message.dart';
+import '../../data/models/teams/team.dart';
+import '../drivers/driver_detail/driver_detail_screen.dart';
+import '../teams/team_detail_screen.dart';
 import 'standings_view_model.dart';
 import 'widgets/standings_list_item.dart';
 
@@ -64,10 +67,26 @@ class _DriversStandingsTabState extends ConsumerState<_DriversStandingsTab>
           return ListView.separated(
             physics: const AlwaysScrollableScrollPhysics(),
             itemCount: entries.length,
-            separatorBuilder: (_, __) => const Divider(height: 1),
-            itemBuilder: (_, index) => RepaintBoundary(
-              child: StandingsListItem(entry: entries[index], isDriverStandings: true),
-            ),
+            separatorBuilder: (_, _) => const Divider(height: 1),
+            itemBuilder: (_, index) {
+              final entry = entries[index];
+              return RepaintBoundary(
+                child: StandingsListItem(
+                  entry: entry,
+                  isDriverStandings: true,
+                  onTap: entry.driverId == null
+                      ? null
+                      : () => Navigator.of(context).push(
+                            MaterialPageRoute(
+                              builder: (_) => DriverDetailScreen(
+                                driverId: entry.driverId!,
+                                wikiUrl: entry.driver?.url,
+                              ),
+                            ),
+                          ),
+                ),
+              );
+            },
           );
         },
         loading: () => const Center(child: CircularProgressIndicator()),
@@ -107,10 +126,27 @@ class _TeamsStandingsTabState extends ConsumerState<_TeamsStandingsTab>
           return ListView.separated(
             physics: const AlwaysScrollableScrollPhysics(),
             itemCount: entries.length,
-            separatorBuilder: (_, __) => const Divider(height: 1),
-            itemBuilder: (_, index) => RepaintBoundary(
-              child: StandingsListItem(entry: entries[index], isDriverStandings: false),
-            ),
+            separatorBuilder: (_, _) => const Divider(height: 1),
+            itemBuilder: (_, index) {
+              final entry = entries[index];
+              final teamId = entry.teamId ?? entry.team.teamId;
+              return RepaintBoundary(
+                child: StandingsListItem(
+                  entry: entry,
+                  isDriverStandings: false,
+                  onTap: teamId == null
+                      ? null
+                      : () => Navigator.of(context).push(
+                            MaterialPageRoute(
+                              builder: (_) => TeamDetailScreen(
+                                teamId: teamId.apiId,
+                                wikiUrl: entry.team.url,
+                              ),
+                            ),
+                          ),
+                ),
+              );
+            },
           );
         },
         loading: () => const Center(child: CircularProgressIndicator()),

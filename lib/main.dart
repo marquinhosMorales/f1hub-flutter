@@ -1,11 +1,12 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_cupertino_symbols/flutter_cupertino_symbols.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'core/theme/app_theme.dart';
 import 'core/utils/platform_utils.dart';
-import 'features/drivers/drivers_screen.dart';
+import 'features/drivers/list/drivers_screen.dart';
 import 'features/races/races_screen.dart';
 import 'features/standings/standings_screen.dart';
 
@@ -99,33 +100,60 @@ class _MaterialShellState extends State<_MaterialShell> {
     StandingsScreen(),
   ];
 
+  // One Navigator per tab so each tab keeps its own back stack, mirroring
+  // native bottom-navigation behavior (switching tabs preserves pushed screens).
+  final _navigatorKeys = List.generate(
+    _screens.length,
+    (_) => GlobalKey<NavigatorState>(),
+  );
+
+  Future<void> _onPopInvoked(bool didPop, Object? result) async {
+    if (didPop) return;
+    final currentNavigator = _navigatorKeys[_selectedIndex].currentState;
+    if (currentNavigator != null && await currentNavigator.maybePop()) return;
+    if (mounted) SystemNavigator.pop();
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: IndexedStack(
-        index: _selectedIndex,
-        children: _screens,
-      ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _selectedIndex,
-        onDestinationSelected: (index) => setState(() => _selectedIndex = index),
-        destinations: const [
-          NavigationDestination(
-            icon: Icon(Icons.sports_motorsports_outlined),
-            selectedIcon: Icon(Icons.sports_motorsports),
-            label: 'Drivers',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.sports_score_outlined),
-            selectedIcon: Icon(Icons.sports_score),
-            label: 'Races',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.emoji_events_outlined),
-            selectedIcon: Icon(Icons.emoji_events),
-            label: 'Standings',
-          ),
-        ],
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: _onPopInvoked,
+      child: Scaffold(
+        body: IndexedStack(
+          index: _selectedIndex,
+          children: [
+            for (var i = 0; i < _screens.length; i++)
+              Navigator(
+                key: _navigatorKeys[i],
+                onGenerateRoute: (settings) => MaterialPageRoute(
+                  settings: settings,
+                  builder: (_) => _screens[i],
+                ),
+              ),
+          ],
+        ),
+        bottomNavigationBar: NavigationBar(
+          selectedIndex: _selectedIndex,
+          onDestinationSelected: (index) => setState(() => _selectedIndex = index),
+          destinations: const [
+            NavigationDestination(
+              icon: Icon(Icons.sports_motorsports_outlined),
+              selectedIcon: Icon(Icons.sports_motorsports),
+              label: 'Drivers',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.sports_score_outlined),
+              selectedIcon: Icon(Icons.sports_score),
+              label: 'Races',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.emoji_events_outlined),
+              selectedIcon: Icon(Icons.emoji_events),
+              label: 'Standings',
+            ),
+          ],
+        ),
       ),
     );
   }

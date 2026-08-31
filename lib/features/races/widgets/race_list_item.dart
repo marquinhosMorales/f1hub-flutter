@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../data/models/race.dart';
+import '../../../data/models/races/race.dart';
 
 class RaceListItem extends StatelessWidget {
   final Race race;

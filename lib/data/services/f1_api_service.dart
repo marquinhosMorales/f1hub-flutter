@@ -2,13 +2,16 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 
-import '../models/current_drivers_response.dart';
-import '../models/current_drivers_standings_response.dart';
-import '../models/current_races_response.dart';
-import '../models/current_teams_standings_response.dart';
-import '../models/driver.dart';
-import '../models/race.dart';
-import '../models/standings_entry.dart';
+import '../models/drivers/current_drivers_response.dart';
+import '../models/standings/current_drivers_standings_response.dart';
+import '../models/races/current_races_response.dart';
+import '../models/standings/current_teams_standings_response.dart';
+import '../models/drivers/driver.dart';
+import '../models/drivers/driver_detail_response.dart';
+import '../models/races/race.dart';
+import '../models/standings/standings_entry.dart';
+import '../models/teams/team.dart';
+import '../models/teams/team_detail_response.dart';
 
 class F1ApiException implements Exception {
   final String message;
@@ -44,6 +47,18 @@ class F1ApiService {
   Future<List<StandingsEntry>> fetchCurrentTeamsStandings() async {
     final json = await _getJson('$_baseUrl/current/constructors-championship');
     return CurrentTeamsStandingsResponse.fromJson(json).constructorsChampionship;
+  }
+
+  Future<Driver?> fetchDriverDetail(String driverId) async {
+    final json = await _getJson('$_baseUrl/drivers/$driverId');
+    final drivers = DriverDetailResponse.fromJson(json).drivers;
+    return drivers.isEmpty ? null : drivers.first;
+  }
+
+  Future<Team?> fetchTeamDetail(String teamId) async {
+    final json = await _getJson('$_baseUrl/teams/$teamId');
+    final teams = TeamDetailResponse.fromJson(json).teams;
+    return teams.isEmpty ? null : teams.first;
   }
 
   Future<Map<String, dynamic>> _getJson(String url) async {

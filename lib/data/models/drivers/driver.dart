@@ -1,4 +1,4 @@
-import 'team.dart';
+import '../teams/team.dart';
 
 class Driver {
   final String? driverId;
@@ -50,6 +50,28 @@ class Driver {
     }
     return years;
   }
+
+  /// e.g. "Sept 30, 1997".
+  String? get formattedBirthday {
+    final parsed = _parseBirthday(birthday);
+    if (parsed == null) return null;
+    return '${_monthAbbreviations[parsed.month - 1]} ${parsed.day}, ${parsed.year}';
+  }
+
+  static const _monthAbbreviations = [
+    'Jan',
+    'Feb',
+    'Mar',
+    'Apr',
+    'May',
+    'Jun',
+    'Jul',
+    'Aug',
+    'Sept',
+    'Oct',
+    'Nov',
+    'Dec',
+  ];
 
   static DateTime? _parseBirthday(String? value) {
     if (value == null || value.isEmpty) return null;

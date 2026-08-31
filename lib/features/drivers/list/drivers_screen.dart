@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../core/ui/async_state_message.dart';
+import '../../../core/ui/async_state_message.dart';
+import '../driver_detail/driver_detail_screen.dart';
 import 'drivers_view_model.dart';
 import 'widgets/driver_list_item.dart';
 
@@ -24,10 +25,25 @@ class DriversScreen extends ConsumerWidget {
             return ListView.separated(
               physics: const AlwaysScrollableScrollPhysics(),
               itemCount: drivers.length,
-              separatorBuilder: (_, __) => const Divider(height: 1),
-              itemBuilder: (_, index) => RepaintBoundary(
-                child: DriverListItem(driver: drivers[index]),
-              ),
+              separatorBuilder: (_, _) => const Divider(height: 1),
+              itemBuilder: (_, index) {
+                final driver = drivers[index];
+                return RepaintBoundary(
+                  child: DriverListItem(
+                    driver: driver,
+                    onTap: driver.driverId == null
+                        ? null
+                        : () => Navigator.of(context).push(
+                              MaterialPageRoute(
+                                builder: (_) => DriverDetailScreen(
+                                  driverId: driver.driverId!,
+                                  wikiUrl: driver.url,
+                                ),
+                              ),
+                            ),
+                  ),
+                );
+              },
             );
           },
           loading: () => const Center(child: CircularProgressIndicator()),

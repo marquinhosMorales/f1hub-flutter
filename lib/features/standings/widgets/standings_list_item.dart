@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_theme.dart';
-import '../../../data/models/standings_entry.dart';
-import '../../../data/models/team.dart';
+import '../../../data/models/standings/standings_entry.dart';
+import '../../../data/models/teams/team.dart';
 
 class StandingsListItem extends StatelessWidget {
   final StandingsEntry entry;
@@ -10,11 +10,13 @@ class StandingsListItem extends StatelessWidget {
   /// Whether this is a drivers standings entry (shows driver name + team
   /// name) or a teams standings entry (shows only the team name).
   final bool isDriverStandings;
+  final VoidCallback? onTap;
 
   const StandingsListItem({
     super.key,
     required this.entry,
     required this.isDriverStandings,
+    this.onTap,
   });
 
   @override
@@ -30,7 +32,9 @@ class StandingsListItem extends StatelessWidget {
         : displayTeamName;
     final subtitle = isDriverStandings ? displayTeamName : null;
 
-    return Container(
+    return InkWell(
+      onTap: onTap,
+      child: Container(
       color: entry.isLeader
           ? colorScheme.primaryContainer.withValues(alpha: 0.25)
           : null,
@@ -89,6 +93,7 @@ class StandingsListItem extends StatelessWidget {
             style: textTheme.bodySmall?.copyWith(fontSize: 12),
           ),
         ],
+        ),
       ),
     );
   }

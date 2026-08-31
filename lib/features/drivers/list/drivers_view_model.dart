@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../data/models/driver.dart';
-import '../../data/providers.dart';
+import '../../../data/models/drivers/driver.dart';
+import '../../../data/providers.dart';
 
 /// Exposes the current drivers to [DriversScreen] and refreshes them on demand.
 class DriversViewModel extends AsyncNotifier<List<Driver>> {

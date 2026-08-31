@@ -45,6 +45,36 @@ enum TeamId {
 }
 
 extension TeamIdDisplay on TeamId {
+  /// Raw API slug, the inverse of [TeamId.fromRaw]. Used to build detail URLs.
+  String get apiId {
+    switch (this) {
+      case TeamId.mclaren:
+        return 'mclaren';
+      case TeamId.mercedes:
+        return 'mercedes';
+      case TeamId.redBull:
+        return 'red_bull';
+      case TeamId.ferrari:
+        return 'ferrari';
+      case TeamId.williams:
+        return 'williams';
+      case TeamId.haas:
+        return 'haas';
+      case TeamId.astonMartin:
+        return 'aston_martin';
+      case TeamId.racingBulls:
+        return 'rb';
+      case TeamId.alpine:
+        return 'alpine';
+      case TeamId.audi:
+        return 'audi';
+      case TeamId.cadillac:
+        return 'cadillac';
+      case TeamId.unknown:
+        return 'unknown';
+    }
+  }
+
   String get displayName {
     switch (this) {
       case TeamId.redBull:
@@ -81,11 +111,11 @@ extension TeamIdDisplay on TeamId {
       case TeamId.mercedes:
         return const Color(0xFF27F4D2);
       case TeamId.redBull:
-        return const Color(0xFF3671C6);
+        return const Color(0xFF001739);
       case TeamId.ferrari:
         return const Color(0xFFE8002D);
       case TeamId.williams:
-        return const Color(0xFF64C4FF);
+        return const Color(0xFF1868DB);
       case TeamId.haas:
         return const Color(0xFFB6BABD);
       case TeamId.astonMartin:
@@ -93,9 +123,9 @@ extension TeamIdDisplay on TeamId {
       case TeamId.racingBulls:
         return const Color(0xFF6692FF);
       case TeamId.alpine:
-        return const Color(0xFFFF87BC);
+        return const Color(0xFF00A1E8);
       case TeamId.audi:
-        return const Color(0xFFD40000);
+        return const Color(0xFFFF2D00);
       case TeamId.cadillac:
         return const Color(0xFFAAAAAD);
       case TeamId.unknown:

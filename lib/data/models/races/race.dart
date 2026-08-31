@@ -1,10 +1,10 @@
 import 'package:intl/intl.dart';
 
+import '../drivers/driver.dart';
+import '../teams/team.dart';
 import 'circuit.dart';
-import 'driver.dart';
 import 'race_fast_lap.dart';
 import 'race_schedule.dart';
-import 'team.dart';
 
 class Race {
   static final DateFormat _monthFormatter = DateFormat('MMM');
